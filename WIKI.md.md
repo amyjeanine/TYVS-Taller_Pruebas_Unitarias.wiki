@@ -1,4 +1,4 @@
-# Registraduría — Taller de Pruebas Unitarias y TDD
+# Registraduría: Taller de Pruebas Unitarias y TDD
 
 ## Inicio
 
@@ -141,7 +141,7 @@ reporte de JaCoCo:
 
 `domain.service` es donde está `Registry`, toda la lógica de negocio, y quedó al 100% en ambas
 columnas. El 93% de `domain.model` son un par de getters de `Person` que ninguna prueba llama
-directamente — explico por qué más abajo. En todo caso, 95% global está bastante por encima del
+directamente explico por qué más abajo. En todo caso, 95% global está bastante por encima del
 80% mínimo que pide el taller.
 
 Después corrí las pruebas de mutación:
