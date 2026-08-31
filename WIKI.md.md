@@ -1,22 +1,22 @@
 # Registraduría — Taller de Pruebas Unitarias y TDD
 ## Inicio
-El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio de una
-registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
-(nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
-la primera que falla:
-	Regla	Resultado si falla
-R1	La persona no puede ser nula	`INVALID`
-R2	El id debe ser positivo (`id > 0`)	`INVALID`
-R3	La persona debe estar viva	`DEAD`
-R4	La edad debe ser biológicamente posible (`0 ≤ edad ≤ 120`)	`INVALID_AGE`
-R5	La persona debe ser mayor de edad (`edad ≥ 18`)	`UNDERAGE`
-R6	Solo una inscripción por id	`DUPLICATED`
-R7	Si cumple todo lo anterior	`VALID`
-Trabajé sobre el dominio puro, sin frameworks ni infraestructura, siguiendo TDD (Red → Green →
-Refactor), con el patrón AAA, clases de equivalencia y valores límite, escenarios BDD, y medí la
-calidad de las pruebas con cobertura (JaCoCo) y mutación (PIT), más pruebas basadas en
-propiedades con jqwik.
-Integrante: Amy Jeanine Nossa Ramírez (amynora@unisabana.edu.co)
+### ### ### El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio de una
+### ### ### registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
+### ### ### (nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
+ la primera que falla:
+### ### ### 	Regla	Resultado si falla
+### ### ### R1	La persona no puede ser nula	`INVALID`
+### ### ### R2	El id debe ser positivo (`id > 0`)	`INVALID`
+### ### ### R3	La persona debe estar viva	`DEAD`
+### ### ### R4	La edad debe ser biológicamente posible (`0 ≤ edad ≤ 120`)	`INVALID_AGE`
+### ### ### R5	La persona debe ser mayor de edad (`edad ≥ 18`)	`UNDERAGE`
+### ### ### R6	Solo una inscripción por id	`DUPLICATED`
+### ### ### R7	Si cumple todo lo anterior	`VALID`
+### ### ### Trabajé sobre el dominio puro, sin frameworks ni infraestructura, siguiendo TDD (Red → Green →
+### ### ### Refactor), con el patrón AAA, clases de equivalencia y valores límite, escenarios BDD, y medí la
+### ### ### calidad de las pruebas con cobertura (JaCoCo) y mutación (PIT), más pruebas basadas en
+### ### ### propiedades con jqwik.
+### ### ### Integrante: Amy Jeanine Nossa Ramírez (amynora@unisabana.edu.co)
 ---
 TDD: cómo fui llegando a las 7 reglas
 Partí del punto donde quedaba la guía después de la iteración 2 (solo se validaban persona nula
