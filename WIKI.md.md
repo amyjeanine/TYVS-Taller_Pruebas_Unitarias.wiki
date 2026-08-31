@@ -1,22 +1,22 @@
-# Registraduría — Taller de Pruebas Unitarias y TDD
-## Inicio
-### ### ### El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio de una
-### ### ### registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
-### ### ### (nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
- la primera que falla:
-### ### ### 	Regla	Resultado si falla
-### ### ### R1	La persona no puede ser nula	`INVALID`
-### ### ### R2	El id debe ser positivo (`id > 0`)	`INVALID`
-### ### ### R3	La persona debe estar viva	`DEAD`
-### ### ### R4	La edad debe ser biológicamente posible (`0 ≤ edad ≤ 120`)	`INVALID_AGE`
-### ### ### R5	La persona debe ser mayor de edad (`edad ≥ 18`)	`UNDERAGE`
-### ### ### R6	Solo una inscripción por id	`DUPLICATED`
-### ### ### R7	Si cumple todo lo anterior	`VALID`
-### ### ### Trabajé sobre el dominio puro, sin frameworks ni infraestructura, siguiendo TDD (Red → Green →
-### ### ### Refactor), con el patrón AAA, clases de equivalencia y valores límite, escenarios BDD, y medí la
-### ### ### calidad de las pruebas con cobertura (JaCoCo) y mutación (PIT), más pruebas basadas en
-### ### ### propiedades con jqwik.
-### ### ### Integrante: Amy Jeanine Nossa Ramírez (amynora@unisabana.edu.co)
+Registraduría: Taller de Pruebas Unitarias y TDD
+Inicio
+El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio de una
+registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
+(nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
+la primera que falla:
+#	Regla	Resultado si falla
+R1	La persona no puede ser nula	`INVALID`
+R2	El id debe ser positivo (`id > 0`)	`INVALID`
+R3	La persona debe estar viva	`DEAD`
+R4	La edad debe ser biológicamente posible (`0 ≤ edad ≤ 120`)	`INVALID_AGE`
+R5	La persona debe ser mayor de edad (`edad ≥ 18`)	`UNDERAGE`
+R6	Solo una inscripción por id	`DUPLICATED`
+R7	Si cumple todo lo anterior	`VALID`
+Trabajé sobre el dominio puro, sin frameworks ni infraestructura, siguiendo TDD (Red → Green →
+Refactor), con el patrón AAA, clases de equivalencia y valores límite, escenarios BDD, y medí la
+calidad de las pruebas con cobertura (JaCoCo) y mutación (PIT), más pruebas basadas en
+propiedades con jqwik.
+Integrante: Amy Jeanine Nossa Ramírez (amynora@unisabana.edu.co)
 ---
 TDD: cómo fui llegando a las 7 reglas
 Partí del punto donde quedaba la guía después de la iteración 2 (solo se validaban persona nula
@@ -39,7 +39,7 @@ id duplicado (R6). Esta fue la más interesante de implementar. `shouldRejectDup
 registra dos personas con el mismo id y espera `VALID` la primera vez y `DUPLICATED` la segunda;
 antes de implementar la regla, ambas devolvían `VALID`, porque `Registry` no tenía memoria de
 nada. La solución fue agregar un `Set<Integer> registeredIds`, pero como campo de instancia
-y no estático, si fuera estático, una prueba dejaría "sucio" el registro para la siguiente y
+y no estático — si fuera estático, una prueba dejaría "sucio" el registro para la siguiente y
 el resultado dependería del orden en que corrieran las pruebas. El `@BeforeEach` que crea un
 `Registry` nuevo antes de cada test es lo que garantiza que queden aisladas entre sí. Ese detalle
 de diseño (instancia vs. estático) no fue un capricho de estilo, tiene consecuencias directas
@@ -159,10 +159,10 @@ Propiedad	Qué verifica
 `todoAdultoValidoSeRegistra`	Toda edad entre 18 y 120, viva, id válido, siempre es `VALID`
 `elResultadoSiemprePerteneceAlEnumDeResultados`	El resultado nunca cae fuera del enum `RegisterResult`
 Cada una corrió 1000 casos generados aleatoriamente por jqwik y en ninguna de mis ejecuciones
-falló ninguna, así que no tengo un contraejemplo reducido (shrunk) real que mostrar, lo cual
+falló ninguna, así que no tengo un contraejemplo reducido (shrunk) real que mostrar — lo cual
 tiene sentido, porque las mismas reglas ya estaban cubiertas por las pruebas de ejemplo y por la
 implementación corregida.
-
+---
 Gestión de defectos
 Documenté 5 defectos en `defectos.md`, todos resueltos, que fui encontrando al ir extendiendo la
 implementación desde la iteración 2 hasta las 7 reglas completas. El más interesante fue el que
@@ -170,7 +170,7 @@ tiene que ver con el orden de evaluación: al agregar la validación del id, la 
 validación de "persona viva" en vez de antes, así que una persona con id inválido y además
 muerta devolvía `DEAD` en vez de `INVALID`. No lo encontré con una entrada rara, sino releyendo
 con calma la tabla de reglas del enunciado para ver en qué orden debían ir.
-
+---
 Reflexión final
 ¿Qué me faltó cubrir? No agregué una prueba para "la misma persona registrada tres veces",
 porque el comportamiento en la tercera llamada es idéntico al de la segunda (cae en la misma
