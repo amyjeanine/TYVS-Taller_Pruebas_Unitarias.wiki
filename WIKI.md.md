@@ -39,7 +39,7 @@ id duplicado (R6). Esta fue la más interesante de implementar. `shouldRejectDup
 registra dos personas con el mismo id y espera `VALID` la primera vez y `DUPLICATED` la segunda;
 antes de implementar la regla, ambas devolvían `VALID`, porque `Registry` no tenía memoria de
 nada. La solución fue agregar un `Set<Integer> registeredIds`, pero como campo de instancia
-y no estático — si fuera estático, una prueba dejaría "sucio" el registro para la siguiente y
+y no estático, si fuera estático, una prueba dejaría "sucio" el registro para la siguiente y
 el resultado dependería del orden en que corrieran las pruebas. El `@BeforeEach` que crea un
 `Registry` nuevo antes de cada test es lo que garantiza que queden aisladas entre sí. Ese detalle
 de diseño (instancia vs. estático) no fue un capricho de estilo, tiene consecuencias directas
@@ -159,7 +159,7 @@ Propiedad	Qué verifica
 `todoAdultoValidoSeRegistra`	Toda edad entre 18 y 120, viva, id válido, siempre es `VALID`
 `elResultadoSiemprePerteneceAlEnumDeResultados`	El resultado nunca cae fuera del enum `RegisterResult`
 Cada una corrió 1000 casos generados aleatoriamente por jqwik y en ninguna de mis ejecuciones
-falló ninguna, así que no tengo un contraejemplo reducido (shrunk) real que mostrar — lo cual
+falló ninguna, así que no tengo un contraejemplo reducido (shrunk) real que mostrar, lo cual
 tiene sentido, porque las mismas reglas ya estaban cubiertas por las pruebas de ejemplo y por la
 implementación corregida.
 
