@@ -1,5 +1,5 @@
 # Registraduría — Taller de Pruebas Unitarias y TDD
-Inicio
+## Inicio
 El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio de una
 registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
 (nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
