@@ -4,7 +4,7 @@ El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio 
 registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
 (nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
 la primera que falla:
-#	Regla	Resultado si falla
+	Regla	Resultado si falla
 R1	La persona no puede ser nula	`INVALID`
 R2	El id debe ser positivo (`id > 0`)	`INVALID`
 R3	La persona debe estar viva	`DEAD`
