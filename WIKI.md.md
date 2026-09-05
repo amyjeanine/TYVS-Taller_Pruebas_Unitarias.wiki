@@ -2,8 +2,8 @@
 
 ## Inicio
 
-El taller consiste en implementar `Registry.registerVoter(Person)`, el servicio de una
-registraduría que decide si una persona queda habilitada como votante. Recibe un `Person`
+El taller consiste en implementar [`Registry.registerVoter(Person)`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java), el servicio de una
+registraduría que decide si una persona queda habilitada como votante. Recibe un [`Person`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/main/java/edu/unisabana/tyvs/domain/model/Person.java)
 (nombre, id, edad, género, si está viva) y aplica 7 reglas de negocio en orden, deteniéndose en
 la primera que falla:
 
@@ -27,6 +27,8 @@ propiedades con jqwik.
 ---
 
 ## TDD: cómo fui llegando a las 7 reglas
+Todo el código de esta sección vive en [`Registry.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java) y las pruebas en
+[`RegistryTest.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java).
 
 Partí del punto donde quedaba la guía después de la iteración 2 (solo se validaban persona nula
 y persona viva). De ahí en adelante fui agregando una regla a la vez, siempre empezando por una
@@ -62,7 +64,8 @@ sobre si las pruebas son independientes o no.
 
 ## Patrón AAA
 
-Así se ve una de las pruebas, siguiendo Arrange–Act–Assert:
+Así se ve una de las pruebas (ver el archivo completo en [`RegistryTest.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java)),
+siguiendo Arrange–Act–Assert:
 
 ```java
 @Test
@@ -89,6 +92,7 @@ llamadas para manifestarse), y nombres de variables que dicen qué representan (
 ---
 
 ## Clases de equivalencia y valores límite
+Los tests de esta tabla están todos en [`RegistryTest.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java):
 
 | Caso | Entrada representativa | Resultado esperado | Test |
 |------|--------------------------|----------------------|--------------------|
@@ -110,6 +114,8 @@ de la siguiente sección están pensadas para detectar.
 ---
 
 ## Escenarios BDD (Given–When–Then)
+Mismos tests que en la sección anterior, en [`RegistryTest.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java):
+
 
 | Test | Escenario |
 |---|---|
@@ -139,7 +145,7 @@ reporte de JaCoCo:
 | `domain.service` | 100% | 100% |
 | **Total** | **95%** (6 de 148 instrucciones sin cubrir) | **100%** (0 de 14 ramas sin cubrir) |
 
-`domain.service` es donde está `Registry`, toda la lógica de negocio, y quedó al 100% en ambas
+`domain.service` es donde está [`Registry`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java), toda la lógica de negocio, y quedó al 100% en ambas
 columnas. El 93% de `domain.model` son un par de getters de `Person` que ninguna prueba llama
 directamente explico por qué más abajo. En todo caso, 95% global está bastante por encima del
 80% mínimo que pide el taller.
@@ -162,7 +168,7 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage
 92% de mutation score global, muy por encima del 60% mínimo, y 100% justo en la parte que
 importa (la lógica de negocio de `Registry`).
 
-**Los dos mutantes que sobrevivieron** están en `Person.java`, en los getters `getName()` (línea
+**Los dos mutantes que sobrevivieron** están en [`Person.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/main/java/edu/unisabana/tyvs/domain/model/Person.java), en los getters `getName()` (línea
 19) y `getGender()` (línea 31): PIT les cambió el valor de retorno (a `""` y a `null`
 respectivamente) y ningún test lo notó.
 
@@ -202,7 +208,7 @@ brecha de 3 puntos, concentrada en dos getters sin lógica, no me parece preocup
 ## Pruebas basadas en propiedades (jqwik)
 
 Además de las tres propiedades de referencia (persona no viva siempre rechazada, determinismo,
-totalidad), agregué seis más:
+totalidad), agregué seis más, todas en [`RegistryPropertiesTest.java`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/registraduria/src/test/java/edu/unisabana/tyvs/domain/service/RegistryPropertiesTest.java):
 
 | Propiedad | Qué verifica |
 |---|---|
@@ -222,8 +228,7 @@ implementación corregida.
 
 ## Gestión de defectos
 
-Documenté 5 defectos en `defectos.md`, todos resueltos, que fui encontrando al ir extendiendo la
-implementación desde la iteración 2 hasta las 7 reglas completas. El más interesante fue el que
+Documenté 5 defectos en [`defectos.md`](https://github.com/amyjeanine/TYVS-Taller_Pruebas_Unitarias/blob/main/defectos.md), todos resueltos, que fui encontrando al ir extendiendo la implementación desde la iteración 2 hasta las 7 reglas completas. El más interesante fue el que
 tiene que ver con el orden de evaluación: al agregar la validación del id, la puse después de la
 validación de "persona viva" en vez de antes, así que una persona con id inválido y además
 muerta devolvía `DEAD` en vez de `INVALID`. No lo encontré con una entrada rara, sino releyendo
